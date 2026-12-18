@@ -1,0 +1,59 @@
+/* BIS IPTV speed & data calculator v1.0.0 — all rules scoped to .bis-sc */
+.bis-sc{--b:#0866FF;--n:#06132C;--a:#FFBA00;--t:#33405A;--l:#E6ECF5;--ok:#0E7A3E;--warn:#8A5A00;--bad:#B3261E;
+  color:var(--t);font-size:16px;line-height:1.5;max-width:960px;margin:24px auto;box-sizing:border-box}
+.bis-sc *,.bis-sc *::before,.bis-sc *::after{box-sizing:border-box}
+.bis-sc__grid{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:880px){.bis-sc__grid{grid-template-columns:1.1fr .9fr;align-items:start}}
+.bis-sc__panel{background:#fff;border:1px solid var(--l);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(6,19,44,.06)}
+.bis-sc fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+.bis-sc legend{font-weight:700;color:var(--n);font-size:17px;margin:0 0 4px;padding:0}
+.bis-sc__hint{font-size:14px;margin:0 0 10px;color:#5A6782}
+.bis-sc__row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--l)}
+.bis-sc__row:last-child{border-bottom:0}
+.bis-sc__row label{flex:1;font-weight:600;color:var(--n)}
+.bis-sc__row small{display:block;font-weight:400;color:#5A6782;font-size:13px}
+.bis-sc__step{display:flex;align-items:center;gap:6px}
+.bis-sc__step button{width:40px;height:40px;border-radius:10px;border:1px solid #C9D3E3;background:#F5F8FD;color:var(--n);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.bis-sc__step button:hover{border-color:var(--b)}
+.bis-sc__step input{width:52px;height:40px;text-align:center;border:1px solid #C9D3E3;border-radius:10px;font-size:17px;color:var(--n);-moz-appearance:textfield;padding:0}
+.bis-sc__step input::-webkit-outer-spin-button,.bis-sc__step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.bis-sc__opts{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:520px){.bis-sc__opts{grid-template-columns:1fr 1fr}}
+.bis-sc__opt{position:relative}
+.bis-sc__opt input{position:absolute;opacity:0;width:1px;height:1px}
+.bis-sc__opt span{display:block;border:1px solid #C9D3E3;border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;font-weight:600;color:var(--n);min-height:44px}
+.bis-sc__opt span small{display:block;font-weight:400;color:#5A6782;font-size:13px}
+.bis-sc__opt input:checked+span{border-color:var(--b);background:#EEF4FF;box-shadow:inset 0 0 0 1px var(--b)}
+.bis-sc__opt input:focus-visible+span,.bis-sc button:focus-visible,.bis-sc input:focus-visible,.bis-sc select:focus-visible,.bis-sc a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.bis-sc__field{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.bis-sc__field input,.bis-sc__field select{height:44px;border:1px solid #C9D3E3;border-radius:10px;padding:0 12px;font-size:17px;color:var(--n);background:#fff;width:140px}
+.bis-sc__field select{width:auto;min-width:160px}
+.bis-sc__submit{display:block;width:100%;margin-top:6px;background:var(--b);color:#fff;border:0;border-radius:12px;padding:14px 18px;font-size:17px;font-weight:700;cursor:pointer}
+.bis-sc__submit:hover{background:#0654D1}
+.bis-sc__results{background:var(--n);color:#fff;border-radius:14px;padding:20px;position:sticky;top:96px}
+.bis-sc__results h3{color:#fff;margin:0 0 12px;font-size:19px}
+.bis-sc__kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.bis-sc__kpi{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px}
+.bis-sc__kpi dt{font-size:13px;color:#C8D3E8;margin:0}
+.bis-sc__kpi dd{margin:2px 0 0;font-size:22px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.bis-sc__kpi dd small{display:block;font-size:12px;font-weight:400;color:#C8D3E8}
+.bis-sc__kpi--main{grid-column:1/-1;background:rgba(255,186,0,.14);border:1px solid rgba(255,186,0,.5)}
+.bis-sc__kpi--main dd{font-size:30px;color:var(--a)}
+.bis-sc__verdict{border-radius:10px;padding:12px 14px;margin:0 0 14px;background:#fff;color:var(--t);border-left:6px solid #9AA6BD}
+.bis-sc__verdict strong{display:block;color:var(--n);font-size:17px}
+.bis-sc__verdict p{margin:4px 0 0;font-size:15px}
+.bis-sc__verdict--ok{border-left-color:var(--ok)}.bis-sc__verdict--ok strong{color:var(--ok)}
+.bis-sc__verdict--warn{border-left-color:var(--a)}.bis-sc__verdict--warn strong{color:var(--warn)}
+.bis-sc__verdict--bad{border-left-color:var(--bad)}.bis-sc__verdict--bad strong{color:var(--bad)}
+.bis-sc__verdict--info{border-left-color:var(--b)}
+.bis-sc__tips h4{color:#fff;font-size:16px;margin:0 0 6px}
+.bis-sc__tips ul{margin:0 0 14px;padding-left:20px}
+.bis-sc__tips li{margin:0 0 6px;font-size:15px;color:#E4EAF5}
+.bis-sc__cta{display:grid;gap:8px}
+.bis-sc__cta a{display:block;text-align:center;border-radius:10px;padding:12px 14px;font-weight:700;text-decoration:none;min-height:44px}
+.bis-sc__cta a.bis-sc__cta-main{background:var(--a);color:var(--n)}
+.bis-sc__cta a.bis-sc__cta-alt{border:1px solid rgba(255,255,255,.45);color:#fff}
+.bis-sc__note{font-size:12px;color:#C8D3E8;margin:12px 0 0}
+@media(max-width:879px){.bis-sc__results{position:static}}
+.bis-sc__kpi dd.bis-sc__sub{font-size:13px;font-weight:400;color:#C8D3E8}
+.bis-sc__field label{flex-basis:100%;font-weight:600;color:var(--n)}

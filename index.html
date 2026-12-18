@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPTV & Live TV Streaming Speed Calculator (free, open source)</title>
+<meta name="description" content="Free calculator: how much broadband speed and data you need to stream live TV on several screens at once (SD, HD, Full HD, 4K), with Wi-Fi and household usage. Runs in your browser, nothing is sent anywhere.">
+<link rel="canonical" href="https://britishiptvsub.com/iptv-speed-calculator/">
+<link rel="stylesheet" href="calc.css">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#f6f8fb;color:#0f1f4d}main{max-width:900px;margin:0 auto;padding:20px}h1{font-size:28px;margin:8px 0}footer{max-width:900px;margin:24px auto;padding:0 20px 30px;font-size:14px;color:#46506a}a{color:#0b57d0}</style>
+</head><body><main>
+<h1>Live TV streaming speed calculator</h1>
+<p>How fast does your broadband need to be to watch live TV on several screens at once? Set your screens, picture quality and connection type: the result updates in your browser (no data is sent).</p>
+<form class="bis-sc" novalidate aria-label="IPTV internet speed and data calculator">
+<div class="bis-sc__grid">
+<div class="bis-sc__panel">
+<fieldset>
+<legend>1. Screens watching live TV at the same time</legend>
+<p class="bis-sc__hint">Count only the screens that play at the same moment, such as the living-room TV plus a bedroom stick.</p>
+<div class="bis-sc__row"><label for="bis-sc-fhd">Full HD (1080p)<small>Most UK channels and sport</small></label><div class="bis-sc__step"><button type="button" data-step="-1" data-target="fhd" aria-label="One fewer Full HD screen">−</button><input id="bis-sc-fhd" name="fhd" type="number" inputmode="numeric" min="0" max="10" value="1"><button type="button" data-step="1" data-target="fhd" aria-label="One more Full HD screen">+</button></div></div>
+<div class="bis-sc__row"><label for="bis-sc-uhd">4K Ultra HD<small>4K channels and events</small></label><div class="bis-sc__step"><button type="button" data-step="-1" data-target="uhd" aria-label="One fewer 4K screen">−</button><input id="bis-sc-uhd" name="uhd" type="number" inputmode="numeric" min="0" max="10" value="0"><button type="button" data-step="1" data-target="uhd" aria-label="One more 4K screen">+</button></div></div>
+<div class="bis-sc__row"><label for="bis-sc-hd">HD (720p)<small>Phones, tablets, older TVs</small></label><div class="bis-sc__step"><button type="button" data-step="-1" data-target="hd" aria-label="One fewer HD screen">−</button><input id="bis-sc-hd" name="hd" type="number" inputmode="numeric" min="0" max="10" value="0"><button type="button" data-step="1" data-target="hd" aria-label="One more HD screen">+</button></div></div>
+<div class="bis-sc__row"><label for="bis-sc-sd">Standard definition<small>Low-data mode</small></label><div class="bis-sc__step"><button type="button" data-step="-1" data-target="sd" aria-label="One fewer SD screen">−</button><input id="bis-sc-sd" name="sd" type="number" inputmode="numeric" min="0" max="10" value="0"><button type="button" data-step="1" data-target="sd" aria-label="One more SD screen">+</button></div></div>
+</fieldset>
+<fieldset>
+<legend>2. How each TV connects</legend>
+<div class="bis-sc__opts">
+<label class="bis-sc__opt"><input type="radio" name="link" value="ethernet"><span>Ethernet cable<small>Fastest and most stable</small></span></label>
+<label class="bis-sc__opt"><input type="radio" name="link" value="wifi5" checked><span>Wi-Fi 5 GHz<small>Good within a room or two</small></span></label>
+<label class="bis-sc__opt"><input type="radio" name="link" value="powerline"><span>Powerline adapter<small>Depends on house wiring</small></span></label>
+<label class="bis-sc__opt"><input type="radio" name="link" value="wifi24"><span>Wi-Fi 2.4 GHz<small>Longer range, much slower</small></span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>3. Everything else online at the same time</legend>
+<div class="bis-sc__row"><label for="bis-sc-calls">Video calls<small>Teams, Zoom, FaceTime</small></label><div class="bis-sc__step"><button type="button" data-step="-1" data-target="calls" aria-label="One fewer video call">−</button><input id="bis-sc-calls" name="calls" type="number" inputmode="numeric" min="0" max="10" value="0"><button type="button" data-step="1" data-target="calls" aria-label="One more video call">+</button></div></div>
+<div class="bis-sc__row"><label for="bis-sc-phones">Phones or tablets streaming video<small>YouTube, TikTok, iPlayer</small></label><div class="bis-sc__step"><button type="button" data-step="-1" data-target="phones" aria-label="One fewer phone streaming">−</button><input id="bis-sc-phones" name="phones" type="number" inputmode="numeric" min="0" max="10" value="1"><button type="button" data-step="1" data-target="phones" aria-label="One more phone streaming">+</button></div></div>
+<div class="bis-sc__row"><label for="bis-sc-gaming">Online gaming<small>Low bandwidth, needs low lag</small></label><div class="bis-sc__step"><button type="button" data-step="-1" data-target="gaming" aria-label="One fewer game">−</button><input id="bis-sc-gaming" name="gaming" type="number" inputmode="numeric" min="0" max="10" value="0"><button type="button" data-step="1" data-target="gaming" aria-label="One more game">+</button></div></div>
+<div class="bis-sc__opts" role="radiogroup" aria-label="Large downloads while watching">
+<label class="bis-sc__opt"><input type="radio" name="downloads" value="no" checked><span>No big downloads<small>While watching</small></span></label>
+<label class="bis-sc__opt"><input type="radio" name="downloads" value="yes"><span>Game updates or backups<small>Often running</small></span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>4. Your connection and viewing</legend>
+<p class="bis-sc__hint">Optional. Run any broadband speed test near the TV and type the download result.</p>
+<div class="bis-sc__field"><label for="bis-sc-measured">Measured download speed</label><input id="bis-sc-measured" name="measured" type="number" inputmode="decimal" min="0" max="10000" step="0.1" placeholder="e.g. 36"><span>Mbps</span></div>
+<div class="bis-sc__field" style="margin-top:10px"><label for="bis-sc-hours">Live TV per day</label><input id="bis-sc-hours" name="hours" type="number" inputmode="decimal" min="0" max="240" step="0.5" value="4"><span>hours, all screens added together</span></div>
+<div class="bis-sc__field" style="margin-top:10px"><label for="bis-sc-codec">Video format</label><select id="bis-sc-codec" name="codec"><option value="h264" selected>H.264 (most live channels)</option><option value="hevc">HEVC / H.265 (newer devices)</option></select></div>
+</fieldset>
+<button type="submit" class="bis-sc__submit">Check my setup</button>
+</div>
+<div class="bis-sc__results" aria-live="polite">
+<h3>Your result</h3>
+<div class="bis-sc__verdict" data-out="verdict"><strong data-out="vtitle"></strong><p data-out="vtext"></p></div>
+<dl class="bis-sc__kpis">
+<div class="bis-sc__kpi bis-sc__kpi--main"><dt>Recommended broadband download</dt><dd data-out="recommended">–</dd></div>
+<div class="bis-sc__kpi"><dt>Live TV streams use</dt><dd data-out="streams">–</dd></div>
+<div class="bis-sc__kpi"><dt>Absolute minimum</dt><dd data-out="minimum">–</dd></div>
+<div class="bis-sc__kpi bis-sc__kpi--main" style="background:rgba(255,255,255,.07);border-color:transparent"><dt>Live TV data per month</dt><dd data-out="data" style="color:#fff">–</dd><dd class="bis-sc__sub" data-out="dataday"></dd></div>
+</dl>
+<div class="bis-sc__tips" data-out="tipswrap" hidden><h4>What to do next</h4><ul data-out="tips"></ul></div>
+<div class="bis-sc__cta">
+<a class="bis-sc__cta-main" href="https://britishiptvsub.com/pricing/?utm_source=github&utm_medium=tool&utm_campaign=speed-calculator" data-cta="pricing">See plans by number of devices</a>
+<a class="bis-sc__cta-alt" href="https://wa.me/19147092861?text=Hello%2C%20I%20used%20the%20IPTV%20speed%20calculator%20(GitHub).%20My%20result%20is%3A%20" target="_blank" rel="noopener" data-cta="whatsapp">Ask us on WhatsApp before you buy</a>
+</div>
+<p class="bis-sc__note">Estimates for planning, based on typical live-TV bitrates. Your figures stay in this page and are never sent to us.</p>
+</div>
+</div>
+</form>
+
+<h2>How it works</h2>
+<p>Each screen that plays at the same time is its own stream. Live channels are encoded in real time, so they need more bitrate than on-demand services for the same picture; the calculator adds 50 % headroom because live streams keep only a few seconds of buffer, and reduces your line speed by what typically reaches the TV over Wi-Fi 2.4 GHz, Wi-Fi 5 GHz, powerline or Ethernet. Assumptions are in <code>calc.js</code> and are planning estimates, not guarantees.</p>
+</main>
+<footer>
+<p>Made by the team behind <a href="https://britishiptvsub.com/?utm_source=github&utm_medium=tool&utm_campaign=speed-calculator">britishiptvsub.com</a>, which sells IPTV subscriptions in the UK. Free to use and open source (MIT). Full guide: <a href="https://britishiptvsub.com/iptv-speed-calculator/?utm_source=github&utm_medium=tool&utm_campaign=speed-calculator">IPTV speed calculator</a> · questions on WhatsApp <a href="https://wa.me/19147092861">+1 914 709 2861</a>. Live TV in the UK needs a TV Licence (<a href="https://www.gov.uk/tv-licence">GOV.UK</a>).</p>
+</footer>
+<script src="calc.js"></script>
+</body></html>
