@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr-FR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quel débit pour la TV en direct et un match en 4K ? Repères par nombre d'écrans</title>
+<meta name="description" content="Repères de débit pour regarder la TV en direct ou un match en HD, Full HD et 4K sur 1 à 4 écrans, données consommées par match, effet du Wi-Fi 2,4 GHz. Méthode ouverte (MIT).">
+<link rel="canonical" href="https://iptvchaine.com/iptv-multi-ecran/">
+<link rel="alternate" hreflang="en-GB" href="https://marshall-domains.github.io/live-tv-speed-calculator/">
+<link rel="alternate" hreflang="fr-FR" href="https://marshall-domains.github.io/live-tv-speed-calculator/fr/">
+<link rel="stylesheet" href="../calc.css">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#f6f8fb;color:#0f1f4d;line-height:1.55}main{max-width:900px;margin:0 auto;padding:20px}h1{font-size:28px;margin:8px 0}footer{max-width:900px;margin:0 auto;padding:16px 20px 40px;font-size:14px;color:#4a5578}a{color:#0b5bd3}</style>
+</head><body><main>
+<h1>Quel débit pour la TV en direct et un match en 4K ?</h1>
+<p><strong>Réponse courte&nbsp;:</strong> comptez environ <strong>15&nbsp;Mbit/s par écran en Full HD</strong> et <strong>30&nbsp;Mbit/s par écran en 4K</strong> pour du direct, soit <strong>60&nbsp;Mbit/s pour deux écrans en 4K</strong>, mesurés sur la télé elle-même. En Wi-Fi 2,4&nbsp;GHz, il peut n'en arriver qu'un tiers jusqu'au téléviseur.</p>
+
+<h2 id="tableau">Débit conseillé selon le nombre d'écrans en direct</h2>
+<table class="bis-sc__table">
+<thead><tr><th>Écrans en direct en même temps</th><th>HD 720p (H.264)</th><th>Full HD 1080p (H.264)</th><th>4K (HEVC)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>10 Mbit/s</td><td>15 Mbit/s</td><td>30 Mbit/s</td></tr>
+<tr><td>2</td><td>20 Mbit/s</td><td>25 Mbit/s</td><td>60 Mbit/s</td></tr>
+<tr><td>3</td><td>25 Mbit/s</td><td>40 Mbit/s</td><td>90 Mbit/s</td></tr>
+<tr><td>4</td><td>35 Mbit/s</td><td>50 Mbit/s</td><td>120 Mbit/s</td></tr>
+</tbody></table>
+<p>Télé en Ethernet ou en Wi-Fi 5&nbsp;GHz, rien d'autre ne charge la connexion. Repères de planification, pas des garanties (vérifiés le 19 décembre 2026).</p>
+
+<h2 id="donnees">Données consommées par un match</h2>
+<p>Un match de 2&nbsp;heures consomme environ <strong>3,6&nbsp;Go en HD</strong>, <strong>5,4&nbsp;Go en Full HD</strong> et <strong>13,5&nbsp;Go en 4K</strong> par écran (1&nbsp;Mbit/s pendant une heure ≈ 0,45&nbsp;Go). À surveiller surtout en box 4G/5G ou avec un forfait plafonné.</p>
+
+<h2 id="methode">Méthode</h2>
+<p>Débit d'un flux en direct (H.264&nbsp;: 4&nbsp;Mbit/s en HD, 6 en Full HD&nbsp;; HEVC&nbsp;: 15 en 4K) × 1,5 de marge, car un flux en direct garde très peu d'avance en mémoire, puis +30&nbsp;% et arrondi aux 5&nbsp;Mbit/s supérieurs. Les valeurs et le calcul complet sont dans <a href="https://github.com/marshall-Domains/live-tv-speed-calculator/blob/main/calc.js"><code>calc.js</code></a> (licence MIT)&nbsp;; le <a href="../">calculateur interactif</a> est en anglais.</p>
+<p>Pourquoi plus que les services à la demande&nbsp;? Netflix recommande 5&nbsp;Mbit/s en Full HD et 15&nbsp;Mbit/s en 4K pour son propre service (<a href="https://help.netflix.com/fr/node/306">aide Netflix</a>), YouTube 5&nbsp;Mbit/s en 1080p et 20&nbsp;Mbit/s en 4K (<a href="https://support.google.com/youtube/answer/78358?hl=fr">aide YouTube</a>). Le direct est encodé en temps réel, donc moins compressé pour la même image.</p>
+
+<h2 id="wifi">Avant de changer d'offre</h2>
+<ul>
+<li>Faites le test de débit sur la télé ou la clé, à l'heure du match, pas sur le téléphone près de la box.</li>
+<li>Reliez l'écran principal en Ethernet, ou passez en Wi-Fi 5&nbsp;GHz.</li>
+<li>Si la 4K saccade, essayez la version Full HD de la chaîne&nbsp;: elle demande environ deux fois moins.</li>
+</ul>
+</main>
+<footer>
+<p>Réalisé par l'équipe de <a href="https://iptvchaine.com/iptv-multi-ecran/?utm_source=github&amp;utm_medium=tool&amp;utm_campaign=speed-calculator-fr">iptvchaine.com</a>, qui vend des abonnements IPTV en France. Libre et open source (MIT). Questions&nbsp;: WhatsApp <a href="https://wa.me/19147092861">+1 914 709 2861</a>.</p>
+</footer>
+</body></html>
