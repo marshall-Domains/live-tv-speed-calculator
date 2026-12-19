@@ -57,3 +57,5 @@
 @media(max-width:879px){.bis-sc__results{position:static}}
 .bis-sc__kpi dd.bis-sc__sub{font-size:13px;font-weight:400;color:#C8D3E8}
 .bis-sc__field label{flex-basis:100%;font-weight:600;color:var(--n)}
+
+.bis-sc__table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}.bis-sc__table th,.bis-sc__table td{border:1px solid #d0d7de;padding:8px 10px;text-align:left}.bis-sc__table thead th{background:#f3f6f9}

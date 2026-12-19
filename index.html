@@ -66,6 +66,17 @@
 </div>
 </form>
 
+<h2 id="quick-answers">Quick answers: broadband speed for live football and live TV</h2>
+<p>Recommended download speed for watching <strong>live</strong> channels (for example a football match) on several screens at the same time, with nothing else using the connection, the TV on Ethernet or good 5 GHz Wi-Fi. Figures come from the calculator above (per-stream bitrate × 1.5 headroom for live buffering, then +30 % margin, rounded up to 5 Mbps).</p>
+<table class="bis-sc__table">
+<thead><tr><th>Screens watching live at once</th><th>HD 720p (H.264)</th><th>Full HD 1080p (H.264)</th><th>4K (HEVC)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>10 Mbps</td><td>15 Mbps</td><td>30 Mbps</td></tr>
+<tr><td>2</td><td>20 Mbps</td><td>25 Mbps</td><td>60 Mbps</td></tr>
+<tr><td>3</td><td>25 Mbps</td><td>40 Mbps</td><td>90 Mbps</td></tr>
+<tr><td>4</td><td>35 Mbps</td><td>50 Mbps</td><td>120 Mbps</td></tr>
+</tbody></table>
+<p><strong>Data used by one 2-hour match per screen:</strong> about 3.6 GB in HD, 5.4 GB in Full HD and 13.5 GB in 4K (1 Mbps for one hour ≈ 0.45 GB). Over Wi-Fi 2.4 GHz only about a third of your line speed may reach the TV, so a connection that looks fast enough can still buffer: test the speed on the TV itself. For comparison, Netflix publishes 15 Mbps for its on-demand 4K; live channels need more because they are encoded in real time. Planning estimates, not guarantees (last checked 19 December 2026).</p>
 <h2>How it works</h2>
 <p>Each screen that plays at the same time is its own stream. Live channels are encoded in real time, so they need more bitrate than on-demand services for the same picture; the calculator adds 50 % headroom because live streams keep only a few seconds of buffer, and reduces your line speed by what typically reaches the TV over Wi-Fi 2.4 GHz, Wi-Fi 5 GHz, powerline or Ethernet. Assumptions are in <code>calc.js</code> and are planning estimates, not guarantees.</p>
 </main>
